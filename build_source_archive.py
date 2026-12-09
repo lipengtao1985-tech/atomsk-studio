@@ -12,7 +12,7 @@ RELEASE-BLOCKERS.txt resources.json dependency-licenses.json materials-conda-pro
 requirements-core.lock.txt requirements-lammps.lock.txt materials-conda-win64.lock.txt
 Start-AtomskStudio.cmd Install-Dependencies.cmd Install-Materials.cmd Install-LAMMPS.cmd
 Configure-Atomsk.cmd launch.py configure.py preflight.py smoke_release.py smoke_materials.py
-collect_licenses.py lock_from_report.py build_source_archive.py .gitignore release-validation.json'''.split()
+collect_licenses.py lock_from_report.py build_source_archive.py .gitignore .gitattributes release-validation.json'''.split()
 
 def files():
     selected = [ROOT/name for name in TOP]

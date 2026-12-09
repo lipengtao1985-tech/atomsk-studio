@@ -1,5 +1,9 @@
 [
   {
+    "path": ".gitattributes",
+    "sha256": "b70fe07c8c5d587b59a0dff9292b2f1ce654cb405538b705daa33de8f0582bbf"
+  },
+  {
     "path": ".gitignore",
     "sha256": "e8c68114c2b75aaf333d37ef52c2197b142bb42bf9be14a907f54336befb4dde"
   },
@@ -305,7 +309,7 @@
   },
   {
     "path": "build_source_archive.py",
-    "sha256": "5d6adb0a727395dd7a994cf6fa5e7698cdcf414198e20e32d8da5135d033bae7"
+    "sha256": "850764aa6db022719e8f9e9df032ea57cad5b323b5f9149b9c513f87f777f042"
   },
   {
     "path": "ci/windows-smoke.yml.example",
