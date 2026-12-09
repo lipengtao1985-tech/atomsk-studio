@@ -1,0 +1,9 @@
+Atomsk: GPL-3.0-or-later; https://github.com/pierrehirel/atomsk
+Unmodified Beta 0.13.1 documentation is included with license and original README in licenses/. Executable is separately installed.
+PySide6/Qt: LGPLv3/GPLv3/commercial; https://doc.qt.io/qtforpython-6.10/
+OVITO Python: MIT; https://www.ovito.org/manual/licenses/index.html ; use package license metadata for the installed version. No Pro desktop binaries included.
+ASE: LGPL; package license retained by pip.
+pymatgen: MIT; https://github.com/materialsproject/pymatgen
+atomman: see installed package license and NIST notices; https://github.com/usnistgov/atomman
+LAMMPS: GPLv2; https://docs.lammps.org/stable/Intro_opensource.html ; optional separate installation, not bundled.
+All direct and transitive installed package metadata and license files will be inventoried by collect_licenses.py. Missing metadata is a review item, not a grant of rights.

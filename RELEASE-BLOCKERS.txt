@@ -1,0 +1,9 @@
+Source preview limitations and remaining release gates
+
+1. A fresh Windows VM/machine installation has not been tested; only isolated Python/Conda environments on the development machine.
+2. Arbitrary AI modeling and all public templates are not validated.
+3. Final public-tree scanning is limited pattern matching, not proof of absence of secrets or a full security audit.
+4. A future bundled EXE requires a separate license/source-delivery review, particularly for Qt and LAMMPS; this release distributes source plus separate dependency installers.
+5. Prerequisites remain Python 3.11 x64; material tools need Miniforge; Atomsk and Ollama are separately installed.
+
+Completed: source launcher portability, user-data separation, hashed core dependency lock, precompiled Conda material lock, license/resource inventory, basic isolated-environment tests, English installation and operation manuals.

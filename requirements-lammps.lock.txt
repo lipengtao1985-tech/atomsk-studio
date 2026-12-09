@@ -1,0 +1,2 @@
+# Generated from a successful installation; Windows x64 Python 3.11 wheel artifacts.
+lammps==2025.7.22.4.0 --hash=sha256:784fc1d6867108c1fcdb10e36f9b24dedc9c7fb0f97b45087f943230d0bd54ae

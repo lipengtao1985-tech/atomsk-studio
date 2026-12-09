@@ -1,0 +1,65 @@
+{
+  "clean-environment-test.json": {
+    "passed": true,
+    "gui_constructed": true,
+    "atoms": 256,
+    "isolated_venv": true,
+    "python_version": "3.11.7",
+    "exports_read_back": [
+      "extxyz",
+      "lammps atomic"
+    ],
+    "ovito_readback": true,
+    "isolated_user_data": true,
+    "gpu_tested": false,
+    "ai_end_to_end_tested": false,
+    "fresh_windows_vm": false
+  },
+  "materials-smoke.json": {
+    "passed": true,
+    "pymatgen_atoms": 108,
+    "atomman_atoms_after_vacancy": 107,
+    "remaining_coordinates_preserved": true,
+    "fresh_windows_vm": false
+  },
+  "lammps-smoke.json": {
+    "passed": true,
+    "version": 20250722,
+    "atoms": 256
+  },
+  "atomsk-smoke.json": {
+    "passed": true,
+    "atoms": 256,
+    "external_existing_installation": true,
+    "bundled": false
+  },
+  "relocation-test.json": {
+    "passed": true,
+    "gui_constructed": true,
+    "atoms": 256,
+    "isolated_venv": true,
+    "python_version": "3.11.7",
+    "exports_read_back": [
+      "extxyz",
+      "lammps atomic"
+    ],
+    "ovito_readback": true,
+    "isolated_user_data": true,
+    "gpu_tested": false,
+    "ai_end_to_end_tested": false,
+    "fresh_windows_vm": false,
+    "relocated_source_path": true,
+    "different_working_directory": true
+  },
+  "publication": false,
+  "original_application_modified": false,
+  "visible_window_launch": true,
+  "fresh_windows_vm": false,
+  "ai_end_to_end_tested": false,
+  "notes": [
+    "Atomsk uses existing external installation",
+    "Core venv has include-system-site-packages=false",
+    "Material tools use newly installed conda-forge environment",
+    "Source-only delivery; environments excluded"
+  ]
+}

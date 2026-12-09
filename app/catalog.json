@@ -1,0 +1,1822 @@
+{
+  "version": "Beta 0.13.1",
+  "entries": [
+    {
+      "id": "mode_allinone",
+      "kind": "模式",
+      "label": "合并轨迹帧",
+      "title": "Mode: Gather",
+      "syntax": [
+        "atomsk --gather <listfile> <outputfile> [<formats>] [options]",
+        "atomsk --gather <listfile> <outputfile> [options] [<formats>]"
+      ],
+      "examples": [
+        "atomsk --gather mylist.lst animation.xsf",
+        "atomsk --gather mylist.lst snapshots.xyz exyz xsf"
+      ],
+      "doc": "mode_allinone.html",
+      "sha256": "18b1b2cc2e800719aac61166ab2b931fd194305d166c6896203826aa3bd18bd8"
+    },
+    {
+      "id": "mode_average",
+      "kind": "模式",
+      "label": "平均构型",
+      "title": "Mode: average",
+      "syntax": [
+        "atomsk --average <listfile> <outputfile> [<formats>] [options]",
+        "atomsk --average <listfile> <outputfile> [options] [<formats>]"
+      ],
+      "examples": [
+        "atomsk --average filelist.lst averaged.cfg",
+        "ls *.xsf > list.lst && atomsk --average list.lst -duplicate 2 2 2 average.cfg xsf"
+      ],
+      "doc": "mode_average.html",
+      "sha256": "d16e32dabe61e2b5db009ad08eeb5bc604dcfd18da72f9bc2434b0c6bfb2b4a5"
+    },
+    {
+      "id": "mode_cpprop",
+      "kind": "模式",
+      "label": "复制属性",
+      "title": "Mode: Copy Properties",
+      "syntax": [
+        "atomsk --copy-properties <file1> <file2> [options] [<outputfile>] [formats]",
+        "atomsk --copy-properties <file1> <file2> [options] <outputfile> [<formats>]"
+      ],
+      "examples": [
+        "atomsk --copy-properties system1.cfg system2.cfg result.cfg"
+      ],
+      "doc": "mode_cpprop.html",
+      "sha256": "7385d13eacab7fdf120d630e603e2eb73409b9dede04962721bba974c9e8680a"
+    },
+    {
+      "id": "mode_create",
+      "kind": "模式",
+      "label": "创建晶体 / 纳米管",
+      "title": "Mode: create",
+      "syntax": [
+        "atomsk --create <lattice> <a> [<c>] <sp1> [<sp2> <sp3>...] [orient (hkl)X (hkl)Y (hkl)Z] [options] <outputfile> [<formats>]",
+        "atomsk --create nanotube <a0> <m> <n> <sp1> [<sp2>] [options] <outputfile> [<formats>]",
+        "atomsk --create <structure> <a> [<c>] <species> <outputfile> [orient hkl hkl hkl] [<formats>] [options]",
+        "atomsk --create nanotube <a> <m> <n> <sp1> [<sp2>] [options] <outputfile> [<formats>]"
+      ],
+      "examples": [
+        "atomsk --create fcc 4.02 Al al_system.cfg",
+        "atomsk --create fcc 4.02 Al orient [0-11] [100] [011] -duplicate 40 30 30 al_supercell.cfg lmp",
+        "atomsk --create fcc 3.6 Cu Ni cuni_alloy.xsf",
+        "atomsk --create bcc 2.85 Fe orient [121] [-101] [1-11] xsf cfg",
+        "atomsk --create rocksalt 4.213 Mg O cfg xsf",
+        "atomsk --create diamond 3.567 C diamond.cfg xsf",
+        "atomsk --create zb 5.65 Ga As gaas.cfg",
+        "atomsk --create perovskite 3.86 Sr Ti O xsf gin",
+        "atomsk --create per 3.86 Sr Ti O orient [001] [110] [1-10] -duplicate 30 20 1 sto.xsf",
+        "atomsk --create hcp 3.21 5.213 Mg cfg",
+        "atomsk --create hcp 3.21 5.213 Mg orient [0001] [2-310] [-1-230] cfg",
+        "atomsk --create hcp 3.21 5.213 Mg orient [0001] [2-310] [-1-230] -orthogonal-cell cfg",
+        "atomsk --create graphite 2.5 3.6 B N bn.xsf",
+        "atomsk --create nanotube 2.5 8 8 C nanotube.xsf cfg",
+        "atomsk --create nanotube 2.8 10 0 B N xsf"
+      ],
+      "doc": "mode_create.html",
+      "sha256": "ad4c0c73d98215c485972968fb628d54320b237ed1570f05843ed4ce32a54385"
+    },
+    {
+      "id": "mode_ddplot",
+      "kind": "模式",
+      "label": "差分位移图",
+      "title": "Mode: ddplot",
+      "syntax": [
+        "atomsk --ddplot <file1> <file2> [<outputfile>] [options]",
+        "atomsk --ddplot <file1> <file2> [options]"
+      ],
+      "examples": [
+        "atomsk --ddplot initial.gin dislocation.xyz visual.dd",
+        "atomsk --ddplot initial.gin dislocation.xyz -cut above 60 z -cut below 40 z visual.dd"
+      ],
+      "doc": "mode_ddplot.html",
+      "sha256": "8466ea5873397b386609c8e7ddb972ce4b7880ce0be42fea6ff6901db257716f"
+    },
+    {
+      "id": "mode_density",
+      "kind": "模式",
+      "label": "密度分布",
+      "title": "Mode: density",
+      "syntax": [
+        "atomsk --density <file> <property> <1d|2d|3d> [<x|y|z>] <σ> [options]",
+        "atomsk --density <file> <property> <1d|2d|3d> <x|y|z> <sigma> [options]"
+      ],
+      "examples": [
+        "atomsk --density myfile.cfg Fe 1d X 0.6",
+        "atomsk --density Al.xsf mass 2d Z 2.0",
+        "atomsk --density MD_5000.lmc mass 3d 2.0"
+      ],
+      "doc": "mode_density.html",
+      "sha256": "5d0546bb8841a99fa660d4831ff8302a0025e6361e928d0c3de4ffead17d9487"
+    },
+    {
+      "id": "mode_difference",
+      "kind": "模式",
+      "label": "原子位移差",
+      "title": "Mode: difference",
+      "syntax": [
+        "atomsk --diff <file1> <file2> [options]",
+        "atomsk --difference <file1> <file2> [options]"
+      ],
+      "examples": [
+        "atomsk --diff initial.grs final.xsf"
+      ],
+      "doc": "mode_difference.html",
+      "sha256": "136323fe412d33207f52a4a4e97e92cbb9f555cd2aaf12a4092b0d38189257e2"
+    },
+    {
+      "id": "mode_edm",
+      "kind": "模式",
+      "label": "电偶极矩",
+      "title": "Mode: electric dipole moments",
+      "syntax": [
+        "atomsk --edm <file> <Pspecies> <NNN> [options]",
+        "atomsk --edm <system> <Pspecies> <NNN> [options]"
+      ],
+      "examples": [
+        "atomsk --edm NaCl.xsf Cl 6",
+        "atomsk --edm NaCl.xsf Cl 6 -properties nacl.txt",
+        "atomsk --edm SrTiO3.xsf O -3.1 -prop sto.txt"
+      ],
+      "doc": "mode_edm.html",
+      "sha256": "fe95de2b9d5fdfb8f833b0af073c0df52a9b9d57e89a74ce9e4d95b0c3c70990"
+    },
+    {
+      "id": "mode_epola",
+      "kind": "模式",
+      "label": "电子极化",
+      "title": "Mode: electronic polarization",
+      "syntax": [
+        "atomsk --electronic-polarization <file> [options]",
+        "atomsk -PE <file> [options]",
+        "atomsk --electronic-polarization <system> [options]"
+      ],
+      "examples": [
+        "atomsk --electronic-polarization MgO.xsf",
+        "atomsk -PE MgO.gin -prop mgo.txt"
+      ],
+      "doc": "mode_epola.html",
+      "sha256": "aacb95b165388f3660d23272e41d0f06b8a1a97e08f4ced7ae6853707e7d5234"
+    },
+    {
+      "id": "mode_filelist",
+      "kind": "模式",
+      "label": "批量文件列表",
+      "title": "Mode: list",
+      "syntax": [
+        "atomsk --list <listfile> [<formats>] [options]"
+      ],
+      "examples": [
+        "atomsk --list filelist.lst cfg",
+        "atomsk --list filelist.lst xyz cfg xsf",
+        "ls *lmc >list.lst && atomsk -L list.lst xyz cfg"
+      ],
+      "doc": "mode_filelist.html",
+      "sha256": "889b0063fa45143478eba61c0fa228f9d1ba7f7aa26d5ece110b114ead2d749a"
+    },
+    {
+      "id": "mode_help",
+      "kind": "模式",
+      "label": "帮助与版本",
+      "title": "Mode: help",
+      "syntax": [
+        "atomsk --help [<topic>]"
+      ],
+      "examples": [
+        "atomsk --help",
+        "atomsk --help options",
+        "atomsk --merge",
+        "atomsk -shift"
+      ],
+      "doc": "mode_help.html",
+      "sha256": "6508662a18b0a78d120f1507c0e37db48ea4e17bd463d4244db2bab6174449a5"
+    },
+    {
+      "id": "mode_interactive",
+      "kind": "模式",
+      "label": "交互命令 / 脚本",
+      "title": "Mode: interactive",
+      "syntax": [
+        "atomsk",
+        "atomsk < script.ats"
+      ],
+      "examples": [
+        "atomsk",
+        "user@computer:~$ atomsk >>> Atomsk is a free Open Source software, for details type 'atomsk --license'. >>> Atomsk command-line interpreter: ..> Type \"help\" for a summary of commands. user@atomsk> read initial.xsf user@atomsk> duplicate 6 6 2 user@atomsk> write final.xsf cfg user@atomsk> quit",
+        "atomsk < script.ats"
+      ],
+      "doc": "mode_interactive.html",
+      "sha256": "6ed44d9cc08f3d2d6ce06b1b00db457d4be890eab93cd9009b2a3ee615bdbb79"
+    },
+    {
+      "id": "mode_interpolate",
+      "kind": "模式",
+      "label": "构型插值",
+      "title": "Mode: interpolate",
+      "syntax": [
+        "atomsk --interpolate <file1> <file2> <N> [<outputfile>] [formats] [options]",
+        "atomsk --interpolate <file1> <file2> <N> [options] [<formats>]"
+      ],
+      "examples": [
+        "atomsk --interpolate initial.xsf final.xsf 7 chain cfg"
+      ],
+      "doc": "mode_interpolate.html",
+      "sha256": "e3151cd21a61995615bd65802653225b934a3a724e1d9ed08d7b86c6b497413c"
+    },
+    {
+      "id": "mode_localsym",
+      "kind": "模式",
+      "label": "局部对称性",
+      "title": "Mode: local symmetry",
+      "syntax": [
+        "atomsk --local-symmetry <file> [options]",
+        "atomsk --local-symmetry <file> [options] [<formats>]"
+      ],
+      "examples": [
+        "atomsk --local-symmetry Al_dislocation.cfg Al_centrosymm.cfg -wrap",
+        "atomsk --local-symmetry SrTiO3.xsf SrTiO3_centrosymm.cfg -wrap"
+      ],
+      "doc": "mode_localsym.html",
+      "sha256": "715bc9b29ccc7371d0a3dd5eefc127d0c5d471b481a16dfd4a87a92bcfb8c805"
+    },
+    {
+      "id": "mode_matchid",
+      "kind": "模式",
+      "label": "匹配原子编号",
+      "title": "Mode: match-id",
+      "syntax": [
+        "atomsk --match-id <file1> <file2> [options] [<outputfile>] [<formats>]"
+      ],
+      "examples": [
+        "atomsk --matchid config1.cfg config2.xsf final.cfg"
+      ],
+      "doc": "mode_matchid.html",
+      "sha256": "00f76c4104811ca32cd600eb432ae1452b2276b0585b454e45be9d94e88f7df1"
+    },
+    {
+      "id": "mode_merge",
+      "kind": "模式",
+      "label": "合并结构",
+      "title": "Mode: merge",
+      "syntax": [
+        "atomsk --merge [x|y|z] <N> <file1>...<fileN> <outputfile> [<formats>] [options]",
+        "atomsk --merge [<x|y|z>] <Nfiles> <file1>...<fileN> <outputfile> [<formats>] [options]"
+      ],
+      "examples": [
+        "atomsk --merge 2 fccal_bottom.cfg bcciron_top.xsf interface.xyz xsf",
+        "atomsk --merge z 3 one.cfg two.xsf three.cfg final.xsf",
+        "atomsk --merge x 4 file.cfg file.cfg file.cfg file.cfg final.xsf"
+      ],
+      "doc": "mode_merge.html",
+      "sha256": "6a0cdc721c24008e1518364224bd498bb4546d0fe3d834dbc412f1dfcfa14aa2"
+    },
+    {
+      "id": "mode_normal",
+      "kind": "模式",
+      "label": "格式转换",
+      "title": "Mode: normal",
+      "syntax": [
+        "atomsk <inputfile> [options] <outputfile>",
+        "atomsk <inputfile> [options] <formats>",
+        "atomsk <inputfile> [options] <prefix> <formats>"
+      ],
+      "examples": [
+        "atomsk mysystem.gin example.cfg",
+        "atomsk example.cfg mysystem.gin",
+        "atomsk mysystem.gin cfg",
+        "atomsk mysystem.gin new_system cfg xsf",
+        "atomsk xsf new_system cfg mysystem.gin",
+        "atomsk unitcell.xyz -duplicate 2 2 6 -shift above 6.5 z 0.2 0.6 0.0 stackingfault.xsf"
+      ],
+      "doc": "mode_normal.html",
+      "sha256": "bfe0fe30fe494654b52e43becb03ff9533ca9c164477e5769820b3a392df1378"
+    },
+    {
+      "id": "mode_nyetensor",
+      "kind": "模式",
+      "label": "Nye 张量",
+      "title": "Mode: Nye tensor",
+      "syntax": [
+        "atomsk --nye <file1> <file2> [options] [<outputfile>] [formats]",
+        "atomsk --nye <reference> <defective> <outputfile> [options] [<formats>]"
+      ],
+      "examples": [
+        "atomsk --nye reference.xsf dislocation.cfg nye.cfg",
+        "atomsk --nye unitcell.xsf mysystem.cfg nye.cfg",
+        "atomsk --nye NULL mysystem.cfg nye.cfg"
+      ],
+      "doc": "mode_nyetensor.html",
+      "sha256": "aeaf7d7f4de6a1dddd167264d12e8065d4cfa67d5b65f8b52e6ec5aa5645cfd4"
+    },
+    {
+      "id": "mode_oneinall",
+      "kind": "模式",
+      "label": "拆分轨迹",
+      "title": "Mode: Unfold",
+      "syntax": [
+        "atomsk --unfold <file> [<prefix>] <formats> [options]",
+        "atomsk --unfold <inputfile> [<outputfile>] [<formats>] [options]"
+      ],
+      "examples": [
+        "atomsk --unfold dump.lmc cfg",
+        "atomsk --unfold myfile.xyz xsf",
+        "atomsk --unfold scf.out -unit B A xsf",
+        "atomsk --unfold HISTORY xsf cfg",
+        "atomsk --unfold myfile.xsf new_ xsf cfg"
+      ],
+      "doc": "mode_oneinall.html",
+      "sha256": "198cfadf2144bf7f9def6bb787e4407f5264c795aa202dfdd85b1399df5030db"
+    },
+    {
+      "id": "mode_polycrystal",
+      "kind": "模式",
+      "label": "Voronoi 多晶",
+      "title": "Mode: polycrystal",
+      "syntax": [
+        "atomsk --polycrystal <seed> <param_file> <outputfile> [<formats>] [options]",
+        "atomsk --polycrystal <unitcell> <parameters> <outputfile> [options]"
+      ],
+      "examples": [
+        "atomsk --polycrystal fcc_unitcell.xsf voronoi_random.txt fcc_polycrystal.cfg lmp",
+        "atomsk --polycrystal unitcell.xsf voronoi_lattice.txt polycrystal.cfg lmp",
+        "atomsk --polycrystal fcc_unitcell.xsf my_polycrystal.txt fcc_polycrystal.cfg lmp",
+        "atomsk --polycrystal bcc_unitcell.xsf bcc_polycrystal.txt bcc_polycrystal.xsf -wrap -duplicate 1 1 16"
+      ],
+      "doc": "mode_polycrystal.html",
+      "sha256": "ef9a615511bab983aa44d36391d1d319ec3f7066438f6b1aab032977c92c5f40"
+    },
+    {
+      "id": "mode_rdf",
+      "kind": "模式",
+      "label": "径向分布函数",
+      "title": "Mode: radial distribution function",
+      "syntax": [
+        "atomsk --rdf <file> <Rmax> <dR> [options]",
+        "atomsk --rdf <listfile> <Rmax> <dR> [options]"
+      ],
+      "examples": [
+        "atomsk --rdf aluminium.cfg 10 0.1",
+        "atomsk --rdf list.lst 10 0.1"
+      ],
+      "doc": "mode_rdf.html",
+      "sha256": "18ba0fe88c6669e8feb2148f11d166f73ee04f96ab0bee12f67532a59c049529"
+    },
+    {
+      "id": "mode_unwrap",
+      "kind": "模式",
+      "label": "展开轨迹",
+      "title": "Mode: unwrap",
+      "syntax": [
+        "atomsk --unwrap <reference> <configuration> [<outputfile>] [<formats>] [options]",
+        "atomsk --unwrap <reference> <system> [<outputfile>] [<formats>] [options]"
+      ],
+      "examples": [
+        "atomsk --unwrap system_MD0.xyz system_MD200.xyz xsf",
+        "atomsk --unwrap initial.gin final.grs final_uw.xsf cfg"
+      ],
+      "doc": "mode_unwrap.html",
+      "sha256": "9c8d704fc783a74a14b65c394c701241a6f5389eb2ac581cb50f4a7ddc08767f"
+    },
+    {
+      "id": "option_addatom",
+      "kind": "选项",
+      "label": "添加原子",
+      "title": "Option: add-atom",
+      "syntax": [
+        "-add-atom <species> at <x> <y> <z>",
+        "-add-atom <species> relative <index> <x> <y> <z>",
+        "-add-atom <species> near <index>",
+        "-add-atom <species> random <N>"
+      ],
+      "examples": [
+        "atomsk initial.xsf -add-atom Si at 3.0 2.5 6 final.cfg",
+        "atomsk initial.xsf -add-atom Si at 0.25*box 0.33*box 0.5*box final.cfg",
+        "atomsk initial.xsf -add-atom Fe near 3815 final.cfg",
+        "atomsk initial.xsf -add-atom C random 25 final.cfg"
+      ],
+      "doc": "option_addatom.html",
+      "sha256": "e5ea4fa553009de71e2ffea8957f29aaa4f41b430f8d17bbde23833d87209c19"
+    },
+    {
+      "id": "option_addshells",
+      "kind": "选项",
+      "label": "添加壳层",
+      "title": "Option: add-shells",
+      "syntax": [
+        "-add-shells <species>",
+        "-add-shells <all|species>"
+      ],
+      "examples": [
+        "atomsk system.cfg -add-shells O system.gin",
+        "atomsk initial.cfg -add-shells all final.gin",
+        "atomsk initial.cfg -add-shells Ti -add-shells O final.gin"
+      ],
+      "doc": "option_addshells.html",
+      "sha256": "20812c1056c35ad0d20b582545e25fbe24f6909d5e2d24e8fef2affb6e669255"
+    },
+    {
+      "id": "option_alignx",
+      "kind": "选项",
+      "label": "晶胞对齐 X",
+      "title": "Option: alignx",
+      "syntax": [
+        "-alignx"
+      ],
+      "examples": [
+        "atomsk system.gin -alignx xsf"
+      ],
+      "doc": "option_alignx.html",
+      "sha256": "f1469749367c1055c591f518faf572d646126950c65e4fb04ddd60b07bebfdcb"
+    },
+    {
+      "id": "option_bindshells",
+      "kind": "选项",
+      "label": "核壳关联",
+      "title": "Option: bind-shells",
+      "syntax": [
+        "-bind-shells",
+        "-bs"
+      ],
+      "examples": [
+        "atomsk initial.gin -bind-shells final.gin"
+      ],
+      "doc": "option_bindshells.html",
+      "sha256": "132372837f524ba9869df0884c5f147a5b17415d330afdaac9a26a2a1c450147"
+    },
+    {
+      "id": "option_cell",
+      "kind": "选项",
+      "label": "修改晶胞",
+      "title": "Option: cell",
+      "syntax": [
+        "-cell <add|rm|set> <d> <H1|H2|H3|x|y|z|xy|xz|yx|yz|zx|zy|xyz>",
+        "-cell <add|rm|set> <length>  <H1|H2|H3|x|y|z|xy|xz|yx|yz|zx|zy|xyz>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -cell add 10 H2 final.cfg",
+        "atomsk initial.cfg -cell add 20 y final.cfg",
+        "atomsk initial.cfg -cell set 87.4 H1 final.cfg",
+        "atomsk initial.cfg -cell rm 0.5 H3 final.cfg"
+      ],
+      "doc": "option_cell.html",
+      "sha256": "16f3fe1155f2cc2f4e4cec868a6f03946253b9b848479b1437ba74b2faae0f03"
+    },
+    {
+      "id": "option_center",
+      "kind": "选项",
+      "label": "居中",
+      "title": "Option: center",
+      "syntax": [
+        "-center <index>",
+        "-center com"
+      ],
+      "examples": [
+        "atomsk initial.cfg -center 23 final.xsf",
+        "atomsk initial.cfg -center com final.xsf"
+      ],
+      "doc": "option_center.html",
+      "sha256": "2cfce73d67cf224ce17588563f1fed2ce17edd85e6a5e0719d2f253c97423ac4"
+    },
+    {
+      "id": "option_crack",
+      "kind": "选项",
+      "label": "裂纹",
+      "title": "Option: crack",
+      "syntax": [
+        "-crack <I|II|III> <stress|strain> <Ks> <p1> <p2> <ξ> <n> <μ> <ν>",
+        "-crack <I|II|III> <stress|strain> <K> <pos1> <pos2> <crackline> <crackplane> <μ> <ν>"
+      ],
+      "examples": [
+        "atomsk initial.xyz -crack I stress 20 30.0 0.5*BOX z y 90 0.3 crack.cfg",
+        "atomsk initial.xyz -crack I stress 40 30 0.5*BOX z y 90 0.3 -crack II stress 10 30 0.5*BOX z y 90 0.3 -crack III stress 10 30 0.5*BOX z y 90 0.3 crack.cfg"
+      ],
+      "doc": "option_crack.html",
+      "sha256": "a2e1786338cf6e3380bc0697707be3874c350d2e363e792e0d722fb523927968"
+    },
+    {
+      "id": "option_cut",
+      "kind": "选项",
+      "label": "切割",
+      "title": "Option: cut",
+      "syntax": [
+        "-cut <above|below> <d> <normal>",
+        "-cut <above|below> <cutdistance> <x|y|z>"
+      ],
+      "examples": [
+        "atomsk system.gin -cut above 0.5*BOX z xsf",
+        "atomsk initial.gin -cut below 2.4 x -cut above 40 x final.xyz",
+        "atomsk final.xyz -cut below 2.4 x initial.gin -cut above 40 x",
+        "atomsk final.xyz -cut below 14 [011] initial.gin -cut above 40 [1-10]",
+        "atomsk final.xyz -cut above 40 [1-210] initial.gin -cut above 40 [1-10]"
+      ],
+      "doc": "option_cut.html",
+      "sha256": "4bffffd670a5c8d64cdeabcd22948cdfcd385d33c19601e579c5b4e3c523d932"
+    },
+    {
+      "id": "option_deform",
+      "kind": "选项",
+      "label": "应变 / 剪切",
+      "title": "Option: deform",
+      "syntax": [
+        "-deform <x|y|z> <ε> [<ν>]",
+        "-deform <xy|xz|yz|yx|zx|zy> <ε>",
+        "-def <x|y|z> <strain> [<Poissons ratio>]",
+        "-shear <x|y|z> <amplitude> <x|y|z>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -deform x 0.06 final.xyz",
+        "atomsk initial.cfg -deform x 0.06 0.3 final.xyz",
+        "atomsk initial.cfg -def y 2.5% 0.0 final.xyz",
+        "atomsk initial.cfg -def x 1% 0 -def y -0.76% 0 -def z -0.73% 0 final.xyz",
+        "atomsk initial.cfg -def x 0.003 -1 final.xyz",
+        "atomsk initial.cfg -def yx 3% final.xyz"
+      ],
+      "doc": "option_deform.html",
+      "sha256": "6cc9567da8fc4d8b8de44c3b657fd4148df2eaa986d82357dec7136bdcd31290"
+    },
+    {
+      "id": "option_disloc",
+      "kind": "选项",
+      "label": "位错 / 位错环",
+      "title": "Option: dislocation",
+      "syntax": [
+        "-dislocation <p1> <p2> screw <ξ> <n> <b>",
+        "-dislocation <p1> <p2> <edge|edge_add|edge_rm> <ξ> <n> <b> <ν>",
+        "-dislocation <p1> <p2> mixed <ξ> <n> <b1> <b2> <b3>",
+        "-dislocation loop <x> <y> <z> <n> <radius> <bx> <by> <bz> <ν>",
+        "-dislocation file <file> <ν>",
+        "-disloc <pos1> <pos2> screw <x|y|z> <x|y|z> <b>",
+        "-disloc <pos1> <pos2> <edge|edge_add|edge_rm> <x|y|z> <x|y|z> <b> <ν>",
+        "-disloc <pos1> <pos2> mixed <x|y|z> <x|y|z> <b1> <b2> <b3>",
+        "-disloc loop <x> <y> <z> <x|y|z> <radius> <bx> <by> <bz> <nu>",
+        "-disloc file <file> <nu>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -dislocation 0.5*BOX 0.5*BOX screw z y 3.2 final.xyz",
+        "atomsk initial.cfg -disloc 0.25*BOX 0.5*BOX screw z y 3.2 -disloc 0.75*BOX 0.5*BOX screw z y -3.2 final.xyz",
+        "atomsk unitcell.xyz -duplicate 30 2 20 -disloc 30 40.2 edge_add y x 2.8 0.28 dislocation.xsf",
+        "atomsk unitcell.xyz -duplicate 30 2 20 -disloc 30 40.2 edge y x 2.8 0.28 dislocation.cfg",
+        "atomsk initial.xyz -prop ctensor.txt -disloc 0.5*BOX 0.5*BOX screw y x 2.8 dislocation.cfg",
+        "atomsk initial.xyz -orient 110 1-10 001 100 010 001 -prop ctensor.txt -orient 100 010 001 110 1-10 001 -disloc 0.5*BOX 0.5*BOX screw y x 2.8 dislocation.cfg",
+        "atomsk supercell.cfg -dislocation loop 0.5*box 0.5*box 0.5*box Z 30 2.85 0 0 0.33 Loop.cfg"
+      ],
+      "doc": "option_disloc.html",
+      "sha256": "507b7c7253cd86cc80f768102b81528c1ef141eb67c544b68e31328c5b074d41"
+    },
+    {
+      "id": "option_disturb",
+      "kind": "选项",
+      "label": "随机扰动",
+      "title": "Option: disturb",
+      "syntax": [
+        "-disturb <dmax>",
+        "-disturb <dx> <dy> <dz>"
+      ],
+      "examples": [
+        "atomsk relaxed.xsf -disturb 1.0 disturbed.cfg",
+        "atomsk initial.xsf -disturb 250.0 -wrap amorphous.cfg",
+        "atomsk relaxed.xsf -disturb 1.2 1.2 0 disturbed.cfg"
+      ],
+      "doc": "option_disturb.html",
+      "sha256": "f0efeec20de1eaf0624e8e9b5398ae7a3ad2b60694eb16c3f758c3e1aa8f0848"
+    },
+    {
+      "id": "option_duplicate",
+      "kind": "选项",
+      "label": "扩胞",
+      "title": "Option: duplicate",
+      "syntax": [
+        "-duplicate <Nx> <Ny> <Nz>"
+      ],
+      "examples": [
+        "atomsk unitcell.cfg -duplicate 2 2 4 supercell.xyz",
+        "atomsk initial.xyz -dup 6 4 0 final.cfg",
+        "atomsk initial.cfg -dup -3 1 1 final.cfg"
+      ],
+      "doc": "option_duplicate.html",
+      "sha256": "386ee8304a8cb39c3c97824532d086a1e53ba3c85c9cbcf850dfe794618df24a"
+    },
+    {
+      "id": "option_fix",
+      "kind": "选项",
+      "label": "固定原子",
+      "title": "Option: fix",
+      "syntax": [
+        "-fix <axis>",
+        "-fix <axis> <above|below> <d> <normal>",
+        "-fix <x|y|z>",
+        "-fix <x|y|z> <above|below> <distance> <x|y|z>"
+      ],
+      "examples": [
+        "atomsk initial.xsf -fix Y final.gin",
+        "atomsk system.xsf -select out box 10 BOX-10 10 BOX-10 10 BOX-10 -fix all lammps",
+        "atomsk system.xsf -fix x above 5 z gin",
+        "atomsk initial.xsf -fix x below 2.4 z -fix y below 2.4 z final.gin",
+        "atomsk initial.xsf -fix all below 0.2*BOX z -fix all above 0.8*BOX z final.gin"
+      ],
+      "doc": "option_fix.html",
+      "sha256": "bdfb14490ceb5033b3c197edc781bb0b8b18f163cb1937c1a78a60eae059f697"
+    },
+    {
+      "id": "option_fractional",
+      "kind": "选项",
+      "label": "分数坐标",
+      "title": "Option: fractional",
+      "syntax": [
+        "-fractional",
+        "-frac"
+      ],
+      "examples": [
+        "atomsk sto.xsf -fractional sto.xyz",
+        "atomsk sto.xsf -frac sto.gin"
+      ],
+      "doc": "option_fractional.html",
+      "sha256": "1421c24f30b27723dd2e993bfd96a9a255ecd5f9c45e75b080e4e7db3824389c"
+    },
+    {
+      "id": "option_mirror",
+      "kind": "选项",
+      "label": "镜像",
+      "title": "Option: mirror",
+      "syntax": [
+        "-mirror <d> <normal>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -mirror 30 x final.xsf",
+        "atomsk initial.cfg -mirror 0.5*box Y final.xyz",
+        "atomsk initial.cfg -mirror 50 [111] final.xyz"
+      ],
+      "doc": "option_mirror.html",
+      "sha256": "e418d3f035d043ed2fe20a4fe17d28070eea336c88a54f6a8420b9bb31374fab"
+    },
+    {
+      "id": "option_options",
+      "kind": "选项",
+      "label": "读取选项文件",
+      "title": "Option: options",
+      "syntax": [
+        "-options <file>"
+      ],
+      "examples": [
+        "atomsk SiC_relaxed.lmc -options my_options.txt xsf",
+        "atomsk initial.cfg -duplicate 3 3 2 -options my_options.txt -alignx -wrap final.xsf"
+      ],
+      "doc": "option_options.html",
+      "sha256": "a50b0f8822e1f1819ab14545412deca4fc45571dbd027b366de64279439264ce"
+    },
+    {
+      "id": "option_orient",
+      "kind": "选项",
+      "label": "晶向旋转",
+      "title": "Option: orient",
+      "syntax": [
+        "-orient [<hklX>] [<hklY>] [<hklZ>] [<hkl'X>] [<hkl'Y>] [<hkl'Z>]",
+        "-orient [<hkilX>] [<hkilY>] [<hkilZ>] [<hkil'X>] [<hkil'Y>] [<hkil'Z>]",
+        "-orient <Hx> <Hy> <Hz> <H'x> <H'y> <H'z>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -orient [110] [1-10] [001] [100] [010] [001] final.xsf",
+        "atomsk initial.cfg -orient [001] [1_-1_0] 110 2_1_1 [0_-1_1] [1_-1_-1] final.xsf"
+      ],
+      "doc": "option_orient.html",
+      "sha256": "83a7de8e6bbe0f5278d3b3101690e6ec38d254e6e9c4059c226a69b2edeacd72"
+    },
+    {
+      "id": "option_orthocell",
+      "kind": "选项",
+      "label": "正交晶胞",
+      "title": "Option: orthogonal-cell",
+      "syntax": [
+        "-orthogonal-cell"
+      ],
+      "examples": [
+        "atomsk --create hcp 3.21 5.213 Mg -orthogonal-cell Mg.cfg",
+        "atomsk initial.cfg -rotate 45 z -orthogonal-cell final.cfg"
+      ],
+      "doc": "option_orthocell.html",
+      "sha256": "5359e2fb2850629fa9d94e7714529f1fb0281a5d0e3ec95a103d18a4fcb066e7"
+    },
+    {
+      "id": "option_properties",
+      "kind": "选项",
+      "label": "设置属性 / 弹性张量",
+      "title": "Option: properties",
+      "syntax": [
+        "-properties <file>",
+        "-prop <file>"
+      ],
+      "examples": [
+        "atomsk Fe.xsf -properties iron.txt cfg"
+      ],
+      "doc": "option_properties.html",
+      "sha256": "81a6562619c59c4b49d8324e755c2a96819c1e22f5b46252d4b47543a9e512ec"
+    },
+    {
+      "id": "option_rebox",
+      "kind": "选项",
+      "label": "推断晶胞",
+      "title": "Option: rebox",
+      "syntax": [
+        "-rebox"
+      ],
+      "examples": [
+        "atomsk system.gin -rebox xsf",
+        "atomsk example.cfg -cut above 12 z -rebox xsf xyz"
+      ],
+      "doc": "option_rebox.html",
+      "sha256": "b42d988d73d9b84915396ba894093dbd5e1d4ac95fb4d2d54118a36cdcb9e5ba"
+    },
+    {
+      "id": "option_reducecell",
+      "kind": "选项",
+      "label": "约化晶胞",
+      "title": "Option: reduce-cell",
+      "syntax": [
+        "-reduce-cell <x|y|z|p>",
+        "-reduce-cell"
+      ],
+      "examples": [
+        "atomsk system.cfg -reduce-cell xsf",
+        "atomsk --create fcc 4.02 Al -duplicate 10 10 10 -reduce-cell final.cfg",
+        "atomsk initial.cfg -rotate Z 45 -orthogonal-cell -reduce-cell final.cfg",
+        "atomsk initial.cfg -reduce-cell y final.cfg",
+        "atomsk Al_unitcell.cfg -reduce-cell p Al_primitivecell.cfg"
+      ],
+      "doc": "option_reducecell.html",
+      "sha256": "b56e52b6fb39eb321d11147378606f1f4364ca12840613c8fe1eebec92e874e4"
+    },
+    {
+      "id": "option_rmatom",
+      "kind": "选项",
+      "label": "删除原子",
+      "title": "Option: remove-atom",
+      "syntax": [
+        "-remove-atom <index>",
+        "-rmatom <index>",
+        "-rmatom <species>",
+        "-rmatom select",
+        "-rmatom <index|species>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -rmatom 1622 final.xsf",
+        "atomsk initial.cfg -rmatom Fe final.xyz",
+        "atomsk initial.cfg -select in sphere 0.5*box 0.5*box 0.5*box 30 -rmatom Si final.xyz",
+        "atomsk initial.cfg -select in sphere 0.5*box 0.5*box 0.5*box 30 -rmatom select final.xyz"
+      ],
+      "doc": "option_rmatom.html",
+      "sha256": "67fba9d4afddb55150969d8bd33d1e14dd9ec370392e710399070e1d93da0597"
+    },
+    {
+      "id": "option_rmd",
+      "kind": "选项",
+      "label": "清理重叠",
+      "title": "Option: remove-doubles",
+      "syntax": [
+        "-remove-doubles <distance>",
+        "-rmd <distance>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -remove-doubles 0.2 final.xyz",
+        "atomsk --merge 2 system1.xyz system2.xyz final.xsf -rmd 0.3"
+      ],
+      "doc": "option_rmd.html",
+      "sha256": "740d038b158730ac731ed73c542640c26d5b64e3334a1ad9965ea6b9317bf3c6"
+    },
+    {
+      "id": "option_rmprop",
+      "kind": "选项",
+      "label": "删除属性",
+      "title": "Option: remove-property",
+      "syntax": [
+        "-remove-property <property>",
+        "-rmprop <property>"
+      ],
+      "examples": [
+        "atomsk system.cfg -rmprop all xsf",
+        "atomsk system.lmc -rmprop fx -rmprop fy -rmprop fz exyz"
+      ],
+      "doc": "option_rmprop.html",
+      "sha256": "4015a720cfc4655cda4e52e512197252f4c43f84a20a2636cda2c7d469a56485"
+    },
+    {
+      "id": "option_rmshells",
+      "kind": "选项",
+      "label": "删除壳层",
+      "title": "Option: remove-shells",
+      "syntax": [
+        "-remove-shells <species>",
+        "-rmshells <species>",
+        "-rmshells <species|all>"
+      ],
+      "examples": [
+        "atomsk initial.gin -remove-shells Ti final.gin",
+        "atomsk REVCON -rmshells all final.gin"
+      ],
+      "doc": "option_rmshells.html",
+      "sha256": "d9065f784948a9d2162df35926406b4ab0d14b83916a01dd57d1713e803913a6"
+    },
+    {
+      "id": "option_roll",
+      "kind": "选项",
+      "label": "卷曲",
+      "title": "Option: roll",
+      "syntax": [
+        "-roll <direction> <θ> <axis>",
+        "-roll <x|y|z> <angle> <x|y|z>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -roll X 10 Z final.xyz",
+        "atomsk unitcell.cfg -duplicate 20 20 1 -roll X 360 Y final.xyz"
+      ],
+      "doc": "option_roll.html",
+      "sha256": "ca5051254e284d4a41baacf4a4ab4e03b946cbb52244095d412dcfa66735b7c4"
+    },
+    {
+      "id": "option_rotate",
+      "kind": "选项",
+      "label": "旋转",
+      "title": "Option: rotate",
+      "syntax": [
+        "-rotate [com] <x|y|z> <θ>",
+        "-rotate [com] [hkl] <θ>",
+        "-rotate [com] <vx> <vy> <vz> <θ>",
+        "-rotate [com] <x|y|z> <angle>",
+        "-rotate [com] [hkl] <angle>",
+        "-rotate [com] vx vy vz <angle>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -rotate x 45 final.xyz",
+        "atomsk initial.cfg -select in cylinder Z 0.5*box 0.5*box 25 -rotate com Z 24° final.xyz",
+        "atomsk initial.cfg -rotate [111] 45 final.xyz",
+        "atomsk initial.cfg -rotate 1.2 0.0 3.9 21.7 final.xyz"
+      ],
+      "doc": "option_rotate.html",
+      "sha256": "3ad9941dd3dc5fcdd09c18ae8705cda326ff5b80b2b7e7f509dd213697311be2"
+    },
+    {
+      "id": "option_roundoff",
+      "kind": "选项",
+      "label": "数值舍入",
+      "title": "Option: round-off",
+      "syntax": [
+        "-round-off <property> <accuracy>",
+        "-roundoff <property> <threshold>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -round-off x 1e-6 final.cfg",
+        "atomsk initial.cfg -round-off xyz 0.01 final.cfg",
+        "atomsk initial.cfg -round-off energy 1.0e-4 final.cfg",
+        "atomsk initial.cfg -round-off AUX 0.001 final.cfg"
+      ],
+      "doc": "option_roundoff.html",
+      "sha256": "0d9554a9c1ff8f0dc39a2eeea37e183125eb5fb7d9783e3964431c97381f2d6d"
+    },
+    {
+      "id": "option_select",
+      "kind": "选项",
+      "label": "选择原子",
+      "title": "Option: select",
+      "syntax": [
+        "-select all",
+        "-select invert",
+        "-select <species>",
+        "-select <index>",
+        "-select <index1>,<index2>,<index3>:<index4>,...",
+        "-select list <file>",
+        "-select random <N> <species>",
+        "-select <above|below> <d> <dir>",
+        "-select <in|out> cell",
+        "-select <in|out> box <x> <y> <z> <x'> <y'> <z'>",
+        "-select <in|out> sphere <x> <y> <z> <R>",
+        "-select <in|out> cylinder <axis> <x1> <x2> <R>",
+        "-select <in|out> cone <axis> <x> <y> <z> <α>",
+        "-select <in|out> torus <axis> <x> <y> <z> <R> <r>",
+        "-select prop <property> <value1[:value2]>",
+        "-select <NNN> <species> neighbors <index>",
+        "-select grid <file>",
+        "-select stl [center] <file>",
+        "-select <i> modulo <j>",
+        "-select [add|rm|intersect|xor|among] <any of the above>",
+        "-select <above|below> <d> <normal>",
+        "-select <in|out> <box|sphere|cylinder|cone|torus> [<axis>] <x1> <y1> [<z1>] [<x2> <y2> <z2>] [R [r]]",
+        "-select prop <prop> <value>",
+        "-select [add|rm|intersect|xor] <any of the above>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -select Si -rmatom select final.xyz",
+        "atomsk initial.cfg -select 340,432,126:190,809 -rmatom select final.xyz",
+        "atomsk initial.cfg -select above 40 y -rot z 45 final.xyz",
+        "atomsk initial.cfg -select above 40 [111] -cut above 30 x final.xyz",
+        "atomsk initial.cfg -select in box 0 0 0 20 10 3 -shift -10 0 0 final.xyz",
+        "atomsk initial.cfg -select out box 10 20 -INF BOX-10 BOX-20 INF -fix all final.xyz",
+        "atomsk initial.cfg -select out sphere 0.5*BOX 0.5*BOX 0.5*BOX 10.0 -rmatom select final.xyz",
+        "atomsk initial.cfg -select out cylinder y 40 30 20 -fix all final.xyz",
+        "atomsk initial.cfg -select random 20 Fe -rmatom select final.xyz",
+        "atomsk initial.cfg -select random 5% Si -substitute Si C final.xyz",
+        "atomsk initial.cfg -select random 150 any -substitute Fe C final.xyz",
+        "atomsk initial.cfg -select 6 any neighbors 9578 final.xyz",
+        "atomsk initial.cfg -select 12 Si neighbors 1245 -rmatom select final.xyz",
+        "atomsk initial.cfg -select -8.5 any neighbors 566 final.xyz",
+        "atomsk initial.cfg -select prop vx 1e5:1e6 final.xyz",
+        "atomsk initial.cfg -select grid grid.txt -rmatom select final.xyz",
+        "atomsk initial.cfg -select grid grid.txt -rmatom select final.xyz",
+        "atomsk initial.cfg -select grid A.txt -rmatom select final.xyz"
+      ],
+      "doc": "option_select.html",
+      "sha256": "8d5b9e0b60668bfac076b5dbf79ca6e4ca9a3c0e672a497b3f93f341373a4a24"
+    },
+    {
+      "id": "option_separate",
+      "kind": "选项",
+      "label": "分离过近原子",
+      "title": "Option: separate",
+      "syntax": [
+        "-separate <distance> <shift>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -separate 0.5 0.2 final.xyz"
+      ],
+      "doc": "option_separate.html",
+      "sha256": "1f3f2a4bfafee87119b0d237c1c44efffb41b2e99a00a067dbee60e2f2f194d2"
+    },
+    {
+      "id": "option_shift",
+      "kind": "选项",
+      "label": "平移",
+      "title": "Option: shift",
+      "syntax": [
+        "-shift <τX> <τY> <τZ>",
+        "-shift <above|below> <d> <normal> <τX> <τY> <τZ>",
+        "-shift <tauX> <tauY> <tauZ>",
+        "-shift <above|below> <distance> <x|y|z> <tauX> <tauY> <tauZ>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -shift 1.5 2.0 0.6 final.xyz",
+        "atomsk initial.cfg -shift above 12 z 0.2 0.6 0.0 final.xyz",
+        "atomsk initial.cfg -shift above 0.5*BOX z 0.2*BOX 0.6*BOX 0.0 final.xyz",
+        "atomsk initial.cfg -shift below 3.2 x 0 0 -0.5 final.xyz",
+        "atomsk initial.cfg -shift above 10 [2-11] 0 0 -0.5 final.xyz"
+      ],
+      "doc": "option_shift.html",
+      "sha256": "e2fdeb4343999eb425c625c94b6e842c82261ded968febfe5a5176654499b993"
+    },
+    {
+      "id": "option_sort",
+      "kind": "选项",
+      "label": "排序",
+      "title": "Option: sort",
+      "syntax": [
+        "-sort <property> <order>",
+        "-sort random",
+        "-sort <s|x|y|z> <up|down|pack|reverse>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -sort species up final.xyz",
+        "atomsk initial.cfg -sort z down final.xyz",
+        "atomsk initial.cfg -sort s pack POSCAR",
+        "atomsk initial.lmc -sort vx up final.xyz exyz",
+        "atomsk initial.lmc -sort random final.cfg"
+      ],
+      "doc": "option_sort.html",
+      "sha256": "14134ed4d9ab9967cec3cb1cdac72dfe48dc6d032c04e096ddf40e2777714c1a"
+    },
+    {
+      "id": "option_spacegroup",
+      "kind": "选项",
+      "label": "空间群",
+      "title": "Option: spacegroup",
+      "syntax": [
+        "-spacegroup <group>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -spacegroup Pnma final.xyz",
+        "atomsk initial.cfg -spacegroup 42 final.xyz"
+      ],
+      "doc": "option_spacegroup.html",
+      "sha256": "d251e54ebdc81a615627412e6fd67510c116295660e3c549f43dae8833bcbeae"
+    },
+    {
+      "id": "option_stress",
+      "kind": "选项",
+      "label": "施加应力",
+      "title": "Option: stress",
+      "syntax": [
+        "-stress <component> <σ>",
+        "-stress <file>",
+        "-stress <xx|yy|zz|xy|xz|yz|P> <value(GPa)>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -stress xx 0.5 final.xyz",
+        "atomsk initial.cfg -prop Ctensor.txt -stress xx 0.5 final.xyz",
+        "atomsk initial.cfg -prop Ctensor.txt -stress p 1.2 final.xyz",
+        "atomsk initial.cfg -prop Ctensor.txt -stress mystress.txt final.xyz"
+      ],
+      "doc": "option_stress.html",
+      "sha256": "c791ae2b34188c64d624d21dcbddbdf9c7e5c71b3ba988b802b05c3cc98510d7"
+    },
+    {
+      "id": "option_substitute",
+      "kind": "选项",
+      "label": "替换元素",
+      "title": "Option: substitute",
+      "syntax": [
+        "-substitute <sp1> <sp2>",
+        "-sub <sp1> <sp2>"
+      ],
+      "examples": [
+        "atomsk sto.cfg -substitute 38 56 bto.xsf",
+        "atomsk initial.cfg -sub Fe W final.xyz",
+        "atomsk initial.lmc -sub 1 Si -sub 2 C final.xyz"
+      ],
+      "doc": "option_substitute.html",
+      "sha256": "402fcb4608cc706e61df92acf1d6cf69db223212be34a321cc86a399e0cff166"
+    },
+    {
+      "id": "option_swap",
+      "kind": "选项",
+      "label": "交换",
+      "title": "Option: swap",
+      "syntax": [
+        "-swap <id1> <id2>",
+        "-swap <sp1> <sp2>",
+        "-swap <x|y|z> <x|y|z>",
+        "-swap <prop1> <prop2>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -swap 530 1065 final.xsf",
+        "atomsk initial.cfg -swap Mg O final.xsf",
+        "atomsk initial.cfg -swap X Y final.xsf",
+        "atomsk initial.cfg -swap Epot enthalpy final.cfg"
+      ],
+      "doc": "option_swap.html",
+      "sha256": "95e30465203515f61559e044f32e57294e4b5b917530245e1193ec5ee2d9a198"
+    },
+    {
+      "id": "option_torsion",
+      "kind": "选项",
+      "label": "扭转",
+      "title": "Option: torsion",
+      "syntax": [
+        "-torsion <axis> <θ>",
+        "-torsion <x|y|z> <angle>"
+      ],
+      "examples": [
+        "atomsk initial.cfg -torsion x 10 final.xyz"
+      ],
+      "doc": "option_torsion.html",
+      "sha256": "a3ec9a41008b33805f97ece35055a509b632f840ebd39c01fdbde8c9a1988eb7"
+    },
+    {
+      "id": "option_unit",
+      "kind": "选项",
+      "label": "单位换算",
+      "title": "Option: unit",
+      "syntax": [
+        "-unit <property> <factor>",
+        "-unit <unit1> <unit2>",
+        "-u <unit1> <unit2>"
+      ],
+      "examples": [
+        "atomsk initial.lmc -unit x 1.1 final.cfg",
+        "atomsk initial.lmc -unit vx 2.0 -unit vy 2 -unit vz 2 final.cfg",
+        "atomsk initial.xyz -unit Bohr Angstroms final.xsf",
+        "atomsk initial.xsf -unit A nm final.xyz",
+        "atomsk initial.lmc -unit A/ps nm/ps final.cfg",
+        "atomsk initial.lmc -unit nm/fs km/h final.cfg"
+      ],
+      "doc": "option_unit.html",
+      "sha256": "54bf74e28e95b9e620e42a501c4c715eddb58ac9c792d9c4a2c21f9969870517"
+    },
+    {
+      "id": "option_unitcell",
+      "kind": "选项",
+      "label": "unitcell（旧文档；本机程序不支持）",
+      "title": "Option: region",
+      "syntax": [
+        "-unitcell"
+      ],
+      "examples": [
+        "atomsk initial.cfg -orient 100 010 001 001 1-10 110 -unitcell unitcell.xyz",
+        "atomsk --create fcc 3.8 Cu -orient 100 010 001 001 1-10 110 -unitcell unitcell.xyz",
+        "atomsk initial.cfg -properties sys.txt -unitcell final.xyz"
+      ],
+      "doc": "option_unitcell.html",
+      "sha256": "c8032b802e9a27fdaf73e9ce61ac45c81d0f558e2a9cb4fba91b0fa442f5416b",
+      "unsupported": true
+    },
+    {
+      "id": "option_unskew",
+      "kind": "选项",
+      "label": "消除盒子倾斜",
+      "title": "Option: unskew",
+      "syntax": [
+        "-unskew"
+      ],
+      "examples": [
+        "atomsk system.xsf -alignx -unskew -wrap lmp"
+      ],
+      "doc": "option_unskew.html",
+      "sha256": "6d444e7230a883232466ee0416b1a0a3906aefd8550bace4e4930139cbe7f264"
+    },
+    {
+      "id": "option_velocity",
+      "kind": "选项",
+      "label": "速度分布",
+      "title": "Option: velocity",
+      "syntax": [
+        "-velocity <T>",
+        "-velocity <Temperature>"
+      ],
+      "examples": [
+        "atomsk relaxed.cfg -velocity 300 MD.cfg lmp",
+        "atomsk initial.xsf -select below 20 x -velocity 300 -select above box-20 x -velocity 1000 MD.cfg lmp"
+      ],
+      "doc": "option_velocity.html",
+      "sha256": "54b57a2cfaf7f27c0645880e436eb1606881c46ab88c108411d7bee9e25e3a9a"
+    },
+    {
+      "id": "option_wrap",
+      "kind": "选项",
+      "label": "周期包裹",
+      "title": "Option: wrap",
+      "syntax": [
+        "-wrap"
+      ],
+      "examples": [
+        "atomsk initial.cfg -wrap final.xyz"
+      ],
+      "doc": "option_wrap.html",
+      "sha256": "559dc6a284d2c7716e99a457d92162c9f97e0a93fe06d1c5cafa605b89e39932"
+    },
+    {
+      "id": "progbe_configfile",
+      "kind": "设置",
+      "label": "配置文件",
+      "title": "Program behaviour: setting up a configuration file",
+      "syntax": [],
+      "examples": [],
+      "doc": "progbe_configfile.html",
+      "sha256": "3e8494a9c24d482ac1a4a952dcb8b08583a33bc26a89ce19f20f6c7c80cf1d29"
+    },
+    {
+      "id": "progbe_ig",
+      "kind": "设置",
+      "label": "忽略已有文件",
+      "title": "Program behaviour: ignore",
+      "syntax": [
+        "-ignore",
+        "-ig"
+      ],
+      "examples": [
+        "atomsk initial.gin cfg -ig"
+      ],
+      "doc": "progbe_ig.html",
+      "sha256": "77845a11f1958bffdbc10b43c09f6a22729bb8e77385c824453d99c428f0096b"
+    },
+    {
+      "id": "progbe_lang",
+      "kind": "设置",
+      "label": "界面语言",
+      "title": "Program behaviour: language",
+      "syntax": [
+        "-language <language>",
+        "-lang <language>"
+      ],
+      "examples": [
+        "atomsk initial.gin cfg -lang fr"
+      ],
+      "doc": "progbe_lang.html",
+      "sha256": "f395e4a4572e79ed8f9b4706f16d3d70aec93fb00f89e5312a91bacf02755d26"
+    },
+    {
+      "id": "progbe_log",
+      "kind": "设置",
+      "label": "日志文件",
+      "title": "Program behaviour: log file",
+      "syntax": [
+        "-log <logfile>"
+      ],
+      "examples": [
+        "atomsk initial.gin cfg -log myrun.log",
+        "atomsk initial.gin cfg -log myrun.log -v 0",
+        "atomsk initial.gin cfg -log myrun.log -v 2"
+      ],
+      "doc": "progbe_log.html",
+      "sha256": "869e958d3994f98e506752dcfd15bfa50118d2760d18484fcd191fdde68bf559"
+    },
+    {
+      "id": "progbe_Nthreads",
+      "kind": "设置",
+      "label": "计算线程",
+      "title": "Program behaviour: nthreads",
+      "syntax": [
+        "-nthreads <n>"
+      ],
+      "examples": [
+        "atomsk initial.gin cfg -nthreads 1",
+        "atomsk initial.gin cfg -nthreads 4"
+      ],
+      "doc": "progbe_Nthreads.html",
+      "sha256": "92a66c19d7dc0b739399170ef375d4779c67284e052664817b010b39c17d7d53"
+    },
+    {
+      "id": "progbe_ow",
+      "kind": "设置",
+      "label": "覆盖策略",
+      "title": "Program behaviour: overwrite",
+      "syntax": [
+        "-overw",
+        "-ow"
+      ],
+      "examples": [
+        "atomsk initial.gin cfg -ow"
+      ],
+      "doc": "progbe_ow.html",
+      "sha256": "6bf9fcd24b761f53f505ca742b2c200e39b723349569d0e8652942995b69a59b"
+    },
+    {
+      "id": "progbe_verb",
+      "kind": "设置",
+      "label": "日志详细度",
+      "title": "Program behaviour: verbosity",
+      "syntax": [
+        "-verbosity <n>",
+        "-v <n>"
+      ],
+      "examples": [
+        "atomsk initial.gin initial.cfg -v 3",
+        "atomsk initial.gin initial.cfg -v 0",
+        "atomsk initial.gin initial.cfg -v 0 &>/dev/null"
+      ],
+      "doc": "progbe_verb.html",
+      "sha256": "a4e50b91132d4e885ce52d453e1dce60996c852631287a067fe47d6afd05ecc8"
+    },
+    {
+      "id": "format_cfg",
+      "kind": "格式",
+      "label": "cfg",
+      "title": "cfg (AtomEye)",
+      "doc": "format_cfg.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[all]",
+        "[all]"
+      ]
+    },
+    {
+      "id": "format_dd",
+      "kind": "格式",
+      "label": "dd",
+      "title": "dd (ddplot)",
+      "doc": "format_dd.html",
+      "syntax": [],
+      "examples": [],
+      "read": false,
+      "write": true,
+      "restrictions": [
+        "",
+        "( mode ddplot only)"
+      ]
+    },
+    {
+      "id": "format_vesta",
+      "kind": "格式",
+      "label": "vesta",
+      "title": "vesta (VESTA)",
+      "doc": "format_vesta.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ occ , f ]",
+        "[ occ , f ]"
+      ]
+    },
+    {
+      "id": "format_xsf",
+      "kind": "格式",
+      "label": "xsf",
+      "title": "xsf (XCrySDen)",
+      "doc": "format_xsf.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ f ]",
+        "[ f ]"
+      ]
+    },
+    {
+      "id": "format_abinit",
+      "kind": "格式",
+      "label": "ABINIT",
+      "title": "ABINIT",
+      "doc": "format_abinit.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ type ]",
+        "[ type ]"
+      ]
+    },
+    {
+      "id": "format_coorat",
+      "kind": "格式",
+      "label": "COORAT",
+      "title": "COORAT (MBPP)",
+      "doc": "format_coorat.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "format_crystal",
+      "kind": "格式",
+      "label": "CRYSTAL",
+      "title": "CRYSTAL",
+      "doc": "format_crystal.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "format_pos",
+      "kind": "格式",
+      "label": "POSCAR",
+      "title": "POSCAR (VASP format)",
+      "doc": "format_pos.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ fix ]",
+        "[ fix ]"
+      ]
+    },
+    {
+      "id": "format_outcar",
+      "kind": "格式",
+      "label": "OUTCAR",
+      "title": "OUTCAR (VASP format)",
+      "doc": "format_outcar.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": false,
+      "restrictions": [
+        "[ f ] ( mode one-in-all only)",
+        ""
+      ]
+    },
+    {
+      "id": "format_qepw",
+      "kind": "格式",
+      "label": "pw",
+      "title": "pw (Quantum Espresso input file)",
+      "doc": "format_qepw.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ f , fix ]",
+        "[ f , fix ]"
+      ]
+    },
+    {
+      "id": "format_qeout",
+      "kind": "格式",
+      "label": "out",
+      "title": "out (Quantum Espresso output file)",
+      "doc": "format_qeout.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": false,
+      "restrictions": [
+        "[ f ] ( mode one-in-all only)",
+        ""
+      ]
+    },
+    {
+      "id": "format_fdf",
+      "kind": "格式",
+      "label": "fdf",
+      "title": "fdf (SIESTA)",
+      "doc": "format_fdf.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ type ]",
+        "[ type ]"
+      ]
+    },
+    {
+      "id": "format_xv",
+      "kind": "格式",
+      "label": "xv",
+      "title": "xv (SIESTA)",
+      "doc": "format_xv.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ v ]",
+        "[ v ]"
+      ]
+    },
+    {
+      "id": "format_bop",
+      "kind": "格式",
+      "label": "bop",
+      "title": "bop (BOP)",
+      "doc": "format_bop.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ fix ]",
+        "[ fix ]"
+      ]
+    },
+    {
+      "id": "format_bopfox",
+      "kind": "格式",
+      "label": "bx",
+      "title": "bx (BOPfox)",
+      "doc": "format_bopfox.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ fix , µ ]",
+        "[ fix , µ ]"
+      ]
+    },
+    {
+      "id": "format_dlp",
+      "kind": "格式",
+      "label": "CONFIG",
+      "title": "CONFIG (DL_POLY)",
+      "doc": "format_dlp.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ f , v ]",
+        "[ f , v ]"
+      ]
+    },
+    {
+      "id": "format_gin",
+      "kind": "格式",
+      "label": "gin",
+      "title": "gin (GULP)",
+      "doc": "format_gin.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ fix , occ , q , bsrad , v ]",
+        "[ fix , occ , q , bsrad , v ]"
+      ]
+    },
+    {
+      "id": "format_imd",
+      "kind": "格式",
+      "label": "imd",
+      "title": "imd (IMD)",
+      "doc": "format_imd.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ type , v ]",
+        "[ type , v ]"
+      ]
+    },
+    {
+      "id": "format_lmc",
+      "kind": "格式",
+      "label": "lmc",
+      "title": "lmc (LAMMPS custom dump file)",
+      "doc": "format_lmc.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": false,
+      "restrictions": [
+        "[all]",
+        ""
+      ]
+    },
+    {
+      "id": "format_lmp",
+      "kind": "格式",
+      "label": "lmp",
+      "title": "lmp (LAMMPS data file)",
+      "doc": "format_lmp.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ type , v ]",
+        "[ f , q , type , v ]"
+      ]
+    },
+    {
+      "id": "format_moldy",
+      "kind": "格式",
+      "label": "mol",
+      "title": "mol (MOLDY)",
+      "doc": "format_moldy.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "format_xmd",
+      "kind": "格式",
+      "label": "xmd",
+      "title": "xmd (XMD)",
+      "doc": "format_xmd.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ type , v ]",
+        "[ type , v ]"
+      ]
+    },
+    {
+      "id": "format_cel",
+      "kind": "格式",
+      "label": "cel",
+      "title": "cel (Dr Probe)",
+      "doc": "format_cel.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ occ , Tvib ]",
+        "[ occ , Tvib ]"
+      ]
+    },
+    {
+      "id": "format_cfg_94",
+      "kind": "格式",
+      "label": "cfg",
+      "title": "cfg (QSTEM)",
+      "doc": "format_cfg.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[all]",
+        "[all]"
+      ]
+    },
+    {
+      "id": "format_jems",
+      "kind": "格式",
+      "label": "jems",
+      "title": "jems (JEMS)",
+      "doc": "format_jems.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ occ , Tvib , abs ]",
+        "[ occ , Tvib , abs ]"
+      ]
+    },
+    {
+      "id": "format_atsk",
+      "kind": "格式",
+      "label": "atsk",
+      "title": "atsk (Atomsk binary format)",
+      "doc": "format_atsk.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[all]",
+        "[all]"
+      ]
+    },
+    {
+      "id": "format_cif",
+      "kind": "格式",
+      "label": "cif",
+      "title": "cif (Crystallographic Information File)",
+      "doc": "format_cif.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ q , occ , Tvib ]",
+        "[ q , occ , Tvib ]"
+      ]
+    },
+    {
+      "id": "format_csv",
+      "kind": "格式",
+      "label": "csv",
+      "title": "csv (Comma-Separated Values)",
+      "doc": "format_csv.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "",
+        "[all]"
+      ]
+    },
+    {
+      "id": "format_dat",
+      "kind": "格式",
+      "label": "dat",
+      "title": "dat (columns of data)",
+      "doc": "format_dat.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "",
+        "[all]"
+      ]
+    },
+    {
+      "id": "format_pdb",
+      "kind": "格式",
+      "label": "pdb",
+      "title": "pdb (Protein Data Bank)",
+      "doc": "format_pdb.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ q , occ ]",
+        "[ q , occ ]"
+      ]
+    },
+    {
+      "id": "format_str",
+      "kind": "格式",
+      "label": "str",
+      "title": "str (PDFFIT structure file)",
+      "doc": "format_str.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[ occ , Tvib ]",
+        "[ occ , Tvib ]"
+      ]
+    },
+    {
+      "id": "format_xyz",
+      "kind": "格式",
+      "label": "xyz/exyz/sxyz",
+      "title": "xyz/exyz/sxyz (general purpose format)",
+      "doc": "format_xyz.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "[all]",
+        "[all]"
+      ]
+    },
+    {
+      "id": "overview",
+      "kind": "参考",
+      "label": "快速入门",
+      "title": "快速入门",
+      "doc": "overview.html",
+      "syntax": [],
+      "examples": []
+    },
+    {
+      "id": "box",
+      "kind": "参考",
+      "label": "BOX 表达式",
+      "title": "BOX 表达式",
+      "doc": "box.html",
+      "syntax": [],
+      "examples": []
+    },
+    {
+      "id": "tools",
+      "kind": "参考",
+      "label": "附带 Bash 工具说明",
+      "title": "附带 Bash 工具说明",
+      "doc": "tools.html",
+      "syntax": [],
+      "examples": []
+    },
+    {
+      "id": "license",
+      "kind": "参考",
+      "label": "许可",
+      "title": "许可",
+      "doc": "license.html",
+      "syntax": [],
+      "examples": []
+    },
+    {
+      "id": "examples",
+      "kind": "参考",
+      "label": "官方示例",
+      "title": "官方示例",
+      "doc": "examples.html",
+      "syntax": [],
+      "examples": []
+    },
+    {
+      "id": "faq",
+      "kind": "参考",
+      "label": "常见问题",
+      "title": "常见问题",
+      "doc": "faq.html",
+      "syntax": [],
+      "examples": []
+    },
+    {
+      "id": "format_exyz",
+      "kind": "格式",
+      "label": "exyz",
+      "title": "exyz",
+      "doc": "format_xyz.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "See XYZ manual",
+        "See XYZ manual"
+      ]
+    },
+    {
+      "id": "format_sxyz",
+      "kind": "格式",
+      "label": "sxyz",
+      "title": "sxyz",
+      "doc": "format_xyz.html",
+      "syntax": [],
+      "examples": [],
+      "read": true,
+      "write": true,
+      "restrictions": [
+        "See XYZ manual",
+        "See XYZ manual"
+      ]
+    }
+  ]
+}

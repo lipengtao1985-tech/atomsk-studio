@@ -1,0 +1,19 @@
+{
+  "Atomsk documentation": {
+    "source": "https://github.com/pierrehirel/atomsk",
+    "version": "Beta 0.13.1",
+    "license": "GPL-3.0-or-later",
+    "distribution": "unmodified documentation and license; no executable bundled"
+  },
+  "catalog.json": {
+    "origin": "generated from Atomsk Beta 0.13.1 manual",
+    "license": "GPL-3.0-or-later derivative attribution"
+  },
+  "elements.json": {
+    "origin": "application element selection data; numeric reference values",
+    "review": "not a certified materials database"
+  },
+  "private_experiences": "excluded",
+  "zcode_vendor": "excluded",
+  "LLM_weights": "excluded"
+}

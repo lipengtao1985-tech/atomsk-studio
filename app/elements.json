@@ -1,0 +1,597 @@
+{
+  "source": "https://www.ctcms.nist.gov/potentials/",
+  "reviewed": "2026-11-16",
+  "note": "Element index and potential lookup links; no universal lattice constants or guaranteed potential availability.",
+  "elements": [
+    {
+      "number": 1,
+      "symbol": "H",
+      "url": "https://www.ctcms.nist.gov/potentials/system/H"
+    },
+    {
+      "number": 2,
+      "symbol": "He",
+      "url": "https://www.ctcms.nist.gov/potentials/system/He"
+    },
+    {
+      "number": 3,
+      "symbol": "Li",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Li"
+    },
+    {
+      "number": 4,
+      "symbol": "Be",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Be"
+    },
+    {
+      "number": 5,
+      "symbol": "B",
+      "url": "https://www.ctcms.nist.gov/potentials/system/B"
+    },
+    {
+      "number": 6,
+      "symbol": "C",
+      "url": "https://www.ctcms.nist.gov/potentials/system/C"
+    },
+    {
+      "number": 7,
+      "symbol": "N",
+      "url": "https://www.ctcms.nist.gov/potentials/system/N"
+    },
+    {
+      "number": 8,
+      "symbol": "O",
+      "url": "https://www.ctcms.nist.gov/potentials/system/O"
+    },
+    {
+      "number": 9,
+      "symbol": "F",
+      "url": "https://www.ctcms.nist.gov/potentials/system/F"
+    },
+    {
+      "number": 10,
+      "symbol": "Ne",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ne"
+    },
+    {
+      "number": 11,
+      "symbol": "Na",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Na"
+    },
+    {
+      "number": 12,
+      "symbol": "Mg",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Mg"
+    },
+    {
+      "number": 13,
+      "symbol": "Al",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Al"
+    },
+    {
+      "number": 14,
+      "symbol": "Si",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Si"
+    },
+    {
+      "number": 15,
+      "symbol": "P",
+      "url": "https://www.ctcms.nist.gov/potentials/system/P"
+    },
+    {
+      "number": 16,
+      "symbol": "S",
+      "url": "https://www.ctcms.nist.gov/potentials/system/S"
+    },
+    {
+      "number": 17,
+      "symbol": "Cl",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Cl"
+    },
+    {
+      "number": 18,
+      "symbol": "Ar",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ar"
+    },
+    {
+      "number": 19,
+      "symbol": "K",
+      "url": "https://www.ctcms.nist.gov/potentials/system/K"
+    },
+    {
+      "number": 20,
+      "symbol": "Ca",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ca"
+    },
+    {
+      "number": 21,
+      "symbol": "Sc",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Sc"
+    },
+    {
+      "number": 22,
+      "symbol": "Ti",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ti"
+    },
+    {
+      "number": 23,
+      "symbol": "V",
+      "url": "https://www.ctcms.nist.gov/potentials/system/V"
+    },
+    {
+      "number": 24,
+      "symbol": "Cr",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Cr"
+    },
+    {
+      "number": 25,
+      "symbol": "Mn",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Mn"
+    },
+    {
+      "number": 26,
+      "symbol": "Fe",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Fe"
+    },
+    {
+      "number": 27,
+      "symbol": "Co",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Co"
+    },
+    {
+      "number": 28,
+      "symbol": "Ni",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ni"
+    },
+    {
+      "number": 29,
+      "symbol": "Cu",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Cu"
+    },
+    {
+      "number": 30,
+      "symbol": "Zn",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Zn"
+    },
+    {
+      "number": 31,
+      "symbol": "Ga",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ga"
+    },
+    {
+      "number": 32,
+      "symbol": "Ge",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ge"
+    },
+    {
+      "number": 33,
+      "symbol": "As",
+      "url": "https://www.ctcms.nist.gov/potentials/system/As"
+    },
+    {
+      "number": 34,
+      "symbol": "Se",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Se"
+    },
+    {
+      "number": 35,
+      "symbol": "Br",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Br"
+    },
+    {
+      "number": 36,
+      "symbol": "Kr",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Kr"
+    },
+    {
+      "number": 37,
+      "symbol": "Rb",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Rb"
+    },
+    {
+      "number": 38,
+      "symbol": "Sr",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Sr"
+    },
+    {
+      "number": 39,
+      "symbol": "Y",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Y"
+    },
+    {
+      "number": 40,
+      "symbol": "Zr",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Zr"
+    },
+    {
+      "number": 41,
+      "symbol": "Nb",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Nb"
+    },
+    {
+      "number": 42,
+      "symbol": "Mo",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Mo"
+    },
+    {
+      "number": 43,
+      "symbol": "Tc",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Tc"
+    },
+    {
+      "number": 44,
+      "symbol": "Ru",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ru"
+    },
+    {
+      "number": 45,
+      "symbol": "Rh",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Rh"
+    },
+    {
+      "number": 46,
+      "symbol": "Pd",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Pd"
+    },
+    {
+      "number": 47,
+      "symbol": "Ag",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ag"
+    },
+    {
+      "number": 48,
+      "symbol": "Cd",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Cd"
+    },
+    {
+      "number": 49,
+      "symbol": "In",
+      "url": "https://www.ctcms.nist.gov/potentials/system/In"
+    },
+    {
+      "number": 50,
+      "symbol": "Sn",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Sn"
+    },
+    {
+      "number": 51,
+      "symbol": "Sb",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Sb"
+    },
+    {
+      "number": 52,
+      "symbol": "Te",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Te"
+    },
+    {
+      "number": 53,
+      "symbol": "I",
+      "url": "https://www.ctcms.nist.gov/potentials/system/I"
+    },
+    {
+      "number": 54,
+      "symbol": "Xe",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Xe"
+    },
+    {
+      "number": 55,
+      "symbol": "Cs",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Cs"
+    },
+    {
+      "number": 56,
+      "symbol": "Ba",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ba"
+    },
+    {
+      "number": 57,
+      "symbol": "La",
+      "url": "https://www.ctcms.nist.gov/potentials/system/La"
+    },
+    {
+      "number": 58,
+      "symbol": "Ce",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ce"
+    },
+    {
+      "number": 59,
+      "symbol": "Pr",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Pr"
+    },
+    {
+      "number": 60,
+      "symbol": "Nd",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Nd"
+    },
+    {
+      "number": 61,
+      "symbol": "Pm",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Pm"
+    },
+    {
+      "number": 62,
+      "symbol": "Sm",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Sm"
+    },
+    {
+      "number": 63,
+      "symbol": "Eu",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Eu"
+    },
+    {
+      "number": 64,
+      "symbol": "Gd",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Gd"
+    },
+    {
+      "number": 65,
+      "symbol": "Tb",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Tb"
+    },
+    {
+      "number": 66,
+      "symbol": "Dy",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Dy"
+    },
+    {
+      "number": 67,
+      "symbol": "Ho",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ho"
+    },
+    {
+      "number": 68,
+      "symbol": "Er",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Er"
+    },
+    {
+      "number": 69,
+      "symbol": "Tm",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Tm"
+    },
+    {
+      "number": 70,
+      "symbol": "Yb",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Yb"
+    },
+    {
+      "number": 71,
+      "symbol": "Lu",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Lu"
+    },
+    {
+      "number": 72,
+      "symbol": "Hf",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Hf"
+    },
+    {
+      "number": 73,
+      "symbol": "Ta",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ta"
+    },
+    {
+      "number": 74,
+      "symbol": "W",
+      "url": "https://www.ctcms.nist.gov/potentials/system/W"
+    },
+    {
+      "number": 75,
+      "symbol": "Re",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Re"
+    },
+    {
+      "number": 76,
+      "symbol": "Os",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Os"
+    },
+    {
+      "number": 77,
+      "symbol": "Ir",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ir"
+    },
+    {
+      "number": 78,
+      "symbol": "Pt",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Pt"
+    },
+    {
+      "number": 79,
+      "symbol": "Au",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Au"
+    },
+    {
+      "number": 80,
+      "symbol": "Hg",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Hg"
+    },
+    {
+      "number": 81,
+      "symbol": "Tl",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Tl"
+    },
+    {
+      "number": 82,
+      "symbol": "Pb",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Pb"
+    },
+    {
+      "number": 83,
+      "symbol": "Bi",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Bi"
+    },
+    {
+      "number": 84,
+      "symbol": "Po",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Po"
+    },
+    {
+      "number": 85,
+      "symbol": "At",
+      "url": "https://www.ctcms.nist.gov/potentials/system/At"
+    },
+    {
+      "number": 86,
+      "symbol": "Rn",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Rn"
+    },
+    {
+      "number": 87,
+      "symbol": "Fr",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Fr"
+    },
+    {
+      "number": 88,
+      "symbol": "Ra",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ra"
+    },
+    {
+      "number": 89,
+      "symbol": "Ac",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ac"
+    },
+    {
+      "number": 90,
+      "symbol": "Th",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Th"
+    },
+    {
+      "number": 91,
+      "symbol": "Pa",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Pa"
+    },
+    {
+      "number": 92,
+      "symbol": "U",
+      "url": "https://www.ctcms.nist.gov/potentials/system/U"
+    },
+    {
+      "number": 93,
+      "symbol": "Np",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Np"
+    },
+    {
+      "number": 94,
+      "symbol": "Pu",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Pu"
+    },
+    {
+      "number": 95,
+      "symbol": "Am",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Am"
+    },
+    {
+      "number": 96,
+      "symbol": "Cm",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Cm"
+    },
+    {
+      "number": 97,
+      "symbol": "Bk",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Bk"
+    },
+    {
+      "number": 98,
+      "symbol": "Cf",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Cf"
+    },
+    {
+      "number": 99,
+      "symbol": "Es",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Es"
+    },
+    {
+      "number": 100,
+      "symbol": "Fm",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Fm"
+    },
+    {
+      "number": 101,
+      "symbol": "Md",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Md"
+    },
+    {
+      "number": 102,
+      "symbol": "No",
+      "url": "https://www.ctcms.nist.gov/potentials/system/No"
+    },
+    {
+      "number": 103,
+      "symbol": "Lr",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Lr"
+    },
+    {
+      "number": 104,
+      "symbol": "Rf",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Rf"
+    },
+    {
+      "number": 105,
+      "symbol": "Db",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Db"
+    },
+    {
+      "number": 106,
+      "symbol": "Sg",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Sg"
+    },
+    {
+      "number": 107,
+      "symbol": "Bh",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Bh"
+    },
+    {
+      "number": 108,
+      "symbol": "Hs",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Hs"
+    },
+    {
+      "number": 109,
+      "symbol": "Mt",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Mt"
+    },
+    {
+      "number": 110,
+      "symbol": "Ds",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ds"
+    },
+    {
+      "number": 111,
+      "symbol": "Rg",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Rg"
+    },
+    {
+      "number": 112,
+      "symbol": "Cn",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Cn"
+    },
+    {
+      "number": 113,
+      "symbol": "Nh",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Nh"
+    },
+    {
+      "number": 114,
+      "symbol": "Fl",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Fl"
+    },
+    {
+      "number": 115,
+      "symbol": "Mc",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Mc"
+    },
+    {
+      "number": 116,
+      "symbol": "Lv",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Lv"
+    },
+    {
+      "number": 117,
+      "symbol": "Ts",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Ts"
+    },
+    {
+      "number": 118,
+      "symbol": "Og",
+      "url": "https://www.ctcms.nist.gov/potentials/system/Og"
+    }
+  ]
+}
