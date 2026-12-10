@@ -7,7 +7,7 @@ import re
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-TOP = '''README.md INSTALL.md OPERATION_MANUAL.md README.txt LICENSE LICENSE-SCOPE.txt THIRD-PARTY-NOTICES.txt
+TOP = '''README.md README.zh-CN.md Start-EN.cmd Start-ZH.cmd release-default.json INSTALL.md OPERATION_MANUAL.md README.txt LICENSE LICENSE-SCOPE.txt THIRD-PARTY-NOTICES.txt
 RELEASE-BLOCKERS.txt resources.json dependency-licenses.json materials-conda-provenance.json
 requirements-core.lock.txt requirements-lammps.lock.txt materials-conda-win64.lock.txt
 Start-AtomskStudio.cmd Install-Dependencies.cmd Install-Materials.cmd Install-LAMMPS.cmd
@@ -42,7 +42,7 @@ def build():
         raise ValueError('Public-file scan needs review: '+', '.join(findings))
     manifest = [{'path':p.relative_to(ROOT).as_posix(), 'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
                 for p in selected]
-    destination = ROOT.parent/'AtomskStudio-source-preview.zip'
+    destination = ROOT.parent/('AtomskStudio-'+json.loads((ROOT/'release-default.json').read_text())['language']+'.zip')
     with zipfile.ZipFile(destination, 'w', zipfile.ZIP_DEFLATED) as archive:
         for p in selected:
             archive.write(p, 'AtomskStudio-preview/'+p.relative_to(ROOT).as_posix())

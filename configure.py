@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT/'app'))
 
 def configure():
+    from ui_i18n import install
+    install()
     from PySide6.QtWidgets import QApplication, QMessageBox, QFileDialog
     from paths import DATA, SETTINGS
     app = QApplication.instance() or QApplication([])

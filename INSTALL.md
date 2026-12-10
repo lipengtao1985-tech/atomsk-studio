@@ -6,7 +6,7 @@ This preview targets **64-bit Windows with Python 3.11 x64**. Its lock files sel
 
 You receive source code and installation scripts, not a self-contained EXE. Internet access is needed to install dependencies. The application and optional environments can occupy several gigabytes; allow additional space for generated structures and checkpoints. No fixed memory or GPU minimum has been validated. Start with small structures and choose an Ollama model appropriate for your hardware.
 
-The UI is primarily Chinese. English instructions and a UI-label glossary are provided in the [operation manual](OPERATION_MANUAL.md).
+The UI has English and Chinese startup entries. English instructions and a UI-label glossary are provided in the [operation manual](OPERATION_MANUAL.md).
 
 ## 2. Obtain and unpack the source
 

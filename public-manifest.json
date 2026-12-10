@@ -21,7 +21,7 @@
   },
   {
     "path": "app/app.py",
-    "sha256": "87931c148b2a8143eb2e27bd6cd2f9fcdf951b24a3c37e19f77cebdc5ec10c97"
+    "sha256": "eda81f3cbfa566f97d2868ae52ae9724680657c471604b59d65ae992c8ea7a1a"
   },
   {
     "path": "app/atom_view.py",
@@ -180,6 +180,10 @@
     "sha256": "dee1de3985a9035345b12c17b930d3230a5e3e6d60df3dbe56b382ca9d09032b"
   },
   {
+    "path": "app/locale_en.json",
+    "sha256": "2265c76d7a82fc58d0435980783a068f2b45f9e597d564292f977d0c418d7b46"
+  },
+  {
     "path": "app/material_adapter_worker.py",
     "sha256": "83e3947b3bad73d4ed77c868a29befa6a31ec14316ce2795704c780f53606fe8"
   },
@@ -300,6 +304,10 @@
     "sha256": "4df671d811bb13084a38b454c270c8352f4feae4efa970b4b69c2e1bcd6ffaa4"
   },
   {
+    "path": "app/ui_i18n.py",
+    "sha256": "03c44bde08763f59658ff4ca03108a3084d47c390e345df0b83c1a739898e284"
+  },
+  {
     "path": "app/zcode_backend.py",
     "sha256": "969acc2254e2e48206535b72684aacc8f79d267f4da25518bbea9c1dca4d1df5"
   },
@@ -309,7 +317,7 @@
   },
   {
     "path": "build_source_archive.py",
-    "sha256": "850764aa6db022719e8f9e9df032ea57cad5b323b5f9149b9c513f87f777f042"
+    "sha256": "eade447bcadfa3e9c2cad974ce6485d95e1dc07882df4fd85f753a1eee1d0481"
   },
   {
     "path": "ci/windows-smoke.yml.example",
@@ -325,7 +333,7 @@
   },
   {
     "path": "configure.py",
-    "sha256": "3e69b4f93351cde952ce15b1aa57f92572a662ecce1454ed75d8c6228d5d8dd9"
+    "sha256": "3ad5660bfabecf116b0f632090523be0263409813482cebac4980090316e8eb5"
   },
   {
     "path": "dependency-licenses.json",
@@ -1401,7 +1409,7 @@
   },
   {
     "path": "INSTALL.md",
-    "sha256": "2a687c10896702c8bf0fa5152faf8eb5d208a3badef9047a90606c7d4cc4b290"
+    "sha256": "7075a9e6a75503ff9eabae842ca7f7033a93623abae3c1e03766295ee21c7e04"
   },
   {
     "path": "launch.py",
@@ -1689,7 +1697,7 @@
   },
   {
     "path": "OPERATION_MANUAL.md",
-    "sha256": "7daeac6b22d29ccd86f1ea5c1571c4c592ecd20d6462f4c0e30c027692af35dd"
+    "sha256": "7c170358a3caf0fe22c52e1bf50cdbabd73eb228e0fad166eb42bb424843833d"
   },
   {
     "path": "preflight.py",
@@ -1697,15 +1705,23 @@
   },
   {
     "path": "README.md",
-    "sha256": "cefd9f62caed04196ac6f4de107962b8022c7b1933a788c6dd3edd5558e013ea"
+    "sha256": "9c6ff1ff0344e335385c4f3e6c6d04b7b822cc50aa8fc29aa6ad5c609de10233"
   },
   {
     "path": "README.txt",
     "sha256": "f305fbcbbfc6ee70954a9a92a4822a08aa747b7b31d26b12a760089f3f84e1bc"
   },
   {
+    "path": "README.zh-CN.md",
+    "sha256": "9efdcf9d6ead134dafee090bc09a18b140fd93372ddda9e1bb1f5437e9efe656"
+  },
+  {
     "path": "RELEASE-BLOCKERS.txt",
     "sha256": "cb31f6756942ae4a239c18e52ef384b0e044e9b6e5afa5d88dfd556da293e943"
+  },
+  {
+    "path": "release-default.json",
+    "sha256": "07cfd0c614fddbd297b2da0a1059beddbbde08f2d0fe141241fb878f14403097"
   },
   {
     "path": "release-validation.json",
@@ -1734,6 +1750,14 @@
   {
     "path": "Start-AtomskStudio.cmd",
     "sha256": "42000d9132c5c5bf56d0413e5c2fd6cac59fc490ab8a71567fe2c6d401645402"
+  },
+  {
+    "path": "Start-EN.cmd",
+    "sha256": "63b8b1468b9a3efe3becbe5f5fd279105f8dae2ce4b6402b8b5f134835441de8"
+  },
+  {
+    "path": "Start-ZH.cmd",
+    "sha256": "8f1a8d309af323506345a496cabda1438e228e6bc4195d9b44b3eb817f4a06db"
   },
   {
     "path": "THIRD-PARTY-NOTICES.txt",

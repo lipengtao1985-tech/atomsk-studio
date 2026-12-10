@@ -2,7 +2,9 @@
 
 A Windows desktop workbench for building, inspecting, and exporting atomistic structures, with an experimental local-AI modeling assistant.
 
-**Source preview — not a standalone Windows installer.** The interface is currently primarily Chinese. The English operation manual includes a label translation table. This is an independent integration project, not an official Atomsk, OVITO, LAMMPS, or Ollama product.
+**Source preview — not a standalone Windows installer.** Choose Start-EN.cmd or Start-ZH.cmd. The English edition localizes the main controls. Some diagnostics, generated content and upstream materials may retain their original language. This is an independent integration project, not an official Atomsk, OVITO, LAMMPS, or Ollama product.
+
+[中文安装与操作说明](README.zh-CN.md)
 
 ## Start here
 

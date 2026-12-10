@@ -1,6 +1,6 @@
 # Operation manual
 
-This manual describes the **source preview**, whose UI is currently primarily Chinese. It covers the exposed workflows, not every command supported by the underlying scientific packages. Complete the [installation guide](INSTALL.md) before attempting modeling.
+This manual describes the **source preview**, which offers English and Chinese launchers. It covers the exposed workflows, not every command supported by the underlying scientific packages. Complete the [installation guide](INSTALL.md) before attempting modeling.
 
 ## 1. Understand the three work areas
 

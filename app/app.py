@@ -1,6 +1,8 @@
 from paths import DATA
 import sys,json,datetime
 from pathlib import Path
+from ui_i18n import install
+install()
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices,QFontDatabase,QFont
 from PySide6.QtWidgets import QApplication,QMainWindow,QWidget,QVBoxLayout,QHBoxLayout,QPushButton,QLabel,QTabWidget,QFileDialog,QMessageBox
