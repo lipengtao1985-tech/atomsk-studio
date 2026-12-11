@@ -1705,7 +1705,7 @@
   },
   {
     "path": "README.md",
-    "sha256": "9c6ff1ff0344e335385c4f3e6c6d04b7b822cc50aa8fc29aa6ad5c609de10233"
+    "sha256": "99e9448dfc85207c66a4ae9202774080ac6d6dd938ad04b6966d759c7757a4c3"
   },
   {
     "path": "README.txt",
@@ -1713,7 +1713,7 @@
   },
   {
     "path": "README.zh-CN.md",
-    "sha256": "9efdcf9d6ead134dafee090bc09a18b140fd93372ddda9e1bb1f5437e9efe656"
+    "sha256": "cb93836aa8216b36e06884c3032d63e2efdbd23dcec985625871056421214ac3"
   },
   {
     "path": "RELEASE-BLOCKERS.txt",

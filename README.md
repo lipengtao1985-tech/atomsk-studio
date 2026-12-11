@@ -1,52 +1,33 @@
 # Atomsk Studio
 
-A Windows desktop workbench for building, inspecting, and exporting atomistic structures, with an experimental local-AI modeling assistant.
+[中文版](README.zh-CN.md) · [Download the English source preview](https://github.com/lipengtao1985-tech/atomsk-studio/releases/download/v0.2.0-preview/AtomskStudio-en.zip) · [Installation](INSTALL.md) · [Operation manual](OPERATION_MANUAL.md)
 
-**Source preview — not a standalone Windows installer.** Choose Start-EN.cmd or Start-ZH.cmd. The English edition localizes the main controls. Some diagnostics, generated content and upstream materials may retain their original language. This is an independent integration project, not an official Atomsk, OVITO, LAMMPS, or Ollama product.
+**Build an atomic structure by describing it to a language model running on your own computer.** In Atomsk Studio, the conversation sits beside the 3D viewer. Ask for a copper crystal, inspect it, then ask for a vacancy at its center. You can carry the structure into the next turn and export the coordinates for use in your simulation workflow.
 
-[中文安装与操作说明](README.zh-CN.md)
+### Try a crystal and a single vacancy
 
-## Start here
+With Ollama and the optional material tools installed, open **AI-assisted Modeling** and try these requests one at a time.
 
-1. Read the [installation guide](INSTALL.md).
-2. Install Python 3.11 x64 and run `Install-Dependencies.cmd`.
-3. Install Atomsk separately and run `Start-AtomskStudio.cmd`. The first launch can help you select `atomsk.exe`.
-4. Follow the [operation manual](OPERATION_MANUAL.md) for manual workflows, projects, AI conversations, and exports.
+> Use pymatgen to build an FCC copper crystal named copper_block. Use a lattice constant of 3.615 Å and repeat the conventional cell 3 × 3 × 3. Use nonperiodic boundaries in all directions. Show the structure.
 
-Optional: install the material tools with `Install-Materials.cmd` from a Miniforge Prompt, and LAMMPS with `Install-LAMMPS.cmd`. AI requires a separately installed Ollama service and model.
+After the crystal appears, send a second request in the same conversation.
 
-## What is included
+> Use atomman to remove the one Cu atom nearest the center of copper_block. Keep all other atoms at their current coordinates. Export the result as extended XYZ and LAMMPS atomic data.
 
-- A five-stage workflow: crystal → supercell → geometry/interfaces → cleanup → export.
-- Structure display, an expert command workspace, and an OVITO-based DXA integration.
-- ASE geometry operations; optional pymatgen and atomman adapters; optional LAMMPS operations.
-- An experimental conversational planner using local Ollama models, constrained operation schemas, checkpoints, and result checks.
-- Version-pinned installation files, installation diagnostics, and reproducible smoke tests.
+You can check the result yourself. A conventional FCC cell contains four atoms, so the block should start with 108 and finish with 107. The release test exercised these two tool operations and checked the surviving coordinates. The prompts above are for trying the experimental planner. [Validation results](release-validation.json)
 
-The application does **not** include an Atomsk executable, model weights, force fields, personal projects, or the developer's private experience library. Engine capabilities are not equivalent to unlimited GUI or AI adapter coverage.
+### How local AI builds the model
 
-## Verification status
+- **Plan from the current structure.** The assistant can separate a request into components, choose from supported operations and consult modeling examples. You can specify what to preserve, which component to move and the gap between two surfaces.
+- **Run the tools on your computer.** The selected Ollama model proposes the steps. The workbench checks parameters and dependencies, then calls the installed tools. Atomsk and ASE handle crystal and geometry operations. Optional adapters add pymatgen surfaces and interfaces, atomman defects and selected LAMMPS transformations.
+- **Inspect before the next edit.** Review the preview, intermediate structures, logs and output files. For supported failures, the assistant can consult manuals and retry from a checkpoint. Use the saved result and the checks for your task to decide whether the structure is ready.
 
-| Check | Result for this source preview |
-|---|---|
-| Fresh Python virtual environment, without inherited system packages | Passed on the development Windows machine |
-| GUI construction and visible window startup | Passed |
-| 256-atom Cu structure; extended XYZ and LAMMPS atomic data readback | Passed |
-| External Atomsk execution | Passed using a separately installed engine |
-| Separately installed LAMMPS, 256-atom structure creation | Passed |
-| Fresh Conda material environment: pymatgen 108 atoms → atomman vacancy 107 atoms | Passed; surviving coordinates checked |
-| Relocated source and extracted archive smoke test | Passed using the isolated interpreter |
-| Fresh Windows VM, broad GPU compatibility, arbitrary AI modeling | **Not validated** |
+Model inference uses your local Ollama service at `localhost:11434`. Dependency installation, model downloads and online manual lookup need network access. You can also build step by step in the manual workbench and inspect defects with the OVITO-based DXA tools.
 
-These are scoped engineering checks, not evidence that all modeling tasks work or that generated structures are physically equilibrated. See [known limitations](RELEASE-BLOCKERS.txt) and [validation details](release-validation.json).
+### Run the Windows preview
 
-## Documentation
+Install Python 3.11 x64, extract the download, run `Install-Dependencies.cmd`, then launch `Start-EN.cmd`. For AI, start Ollama and select a model already installed on your machine. For the vacancy example, run `Install-Materials.cmd` from a Miniforge Prompt. The guide covers separate Atomsk installation and optional LAMMPS support. [Installation guide](INSTALL.md)
 
-- [Installation and troubleshooting](INSTALL.md)
-- [Operation manual](OPERATION_MANUAL.md)
-- [License scope](LICENSE-SCOPE.txt)
-- [Third-party notices](THIRD-PARTY-NOTICES.txt)
+**Tested scope.** Isolated environments on the development Windows machine passed GUI startup, Cu structure export and readback, and the crystal-to-vacancy sequence. Open-ended AI planning, fresh Windows installations and large-model GPU performance still need broader testing. [Preview limitations](RELEASE-BLOCKERS.txt)
 
-## License
-
-Application source: **GPL-3.0-or-later**, subject to the scope and third-party notices above. Included Atomsk documentation retains its original attribution and GPL license. Separately installed dependencies retain their upstream licenses. This source distribution is not a license clearance for a future bundled executable.
+Atomsk Studio is an independent integration project. Application source is available under GPL-3.0-or-later. [License scope](LICENSE-SCOPE.txt) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
